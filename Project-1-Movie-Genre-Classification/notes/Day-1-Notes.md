@@ -5,6 +5,7 @@ Beginner level
 1. Project introduction
 Project: Movie Genre Classification
 
+
 Objective: Build a Machine Learning model that predicts a movie's genre using its plot description.
 
 Example:
