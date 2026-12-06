@@ -4,16 +4,23 @@ A machine learning model that classifies SMS messages as **spam** or **ham** (no
 
 ## Dataset
 SMS Spam Collection (5,572 messages, about 13% spam).
+Source: [Kaggle - SMS Spam Collection Dataset](https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset)
+
+The dataset is not included in this repo. To run the notebook, download `spam.csv` from the link above and place it in the same folder as the notebook.
 
 ## Workflow
 ```mermaid
-flowchart LR
-    A[SMS Dataset] --> B[Clean and label 0/1]
-    B --> C[Train/Test split 80/20]
-    C --> D[TF-IDF vectorizer]
-    D --> E[Naive Bayes / Logistic Regression / Linear SVM]
-    E --> F[Evaluate: accuracy, precision, recall, F1]
-    F --> G[Save best model and predict new SMS]
+flowchart TD
+    A([SMS Dataset]) --> B[Clean data and label spam = 1, ham = 0]
+    B --> C[Split into train 80% and test 20%]
+    C --> D[Convert text to numbers with TF-IDF]
+    D --> E[Train 3 models]
+    E --> F[Compare accuracy, precision, recall, F1]
+    F --> G([Best model: Linear SVM])
+    G --> H[Save model and predict new SMS]
+
+    style A fill:#4c9be8,color:#fff,stroke:none
+    style G fill:#e8604c,color:#fff,stroke:none
 ```
 
 ## Data Distribution
@@ -52,10 +59,10 @@ print(predict_sms("WINNER!! You have been selected to receive a 900 pound prize 
 ```
 
 ## Files
-- `spam_sms_detection.ipynb`: full notebook
+- `SPAM_SMS_DETECTION.ipynb`: full notebook
 - `spam_model.pkl`: trained Linear SVM model
 - `tfidf_vectorizer.pkl`: saved TF-IDF converter
-- `spam.csv`: dataset
+- `pie_chart.png`, `model_comparison.png`, `confusion_matrix.png`: result charts
 
 ## Tech
 Python, pandas, scikit-learn, matplotlib
